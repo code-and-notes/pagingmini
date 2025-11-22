@@ -24,11 +24,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.key.Key.Companion.Home
+import com.android.learning.pagingmini.ui.screens.ProductScreen
+import com.android.learning.pagingmini.ui.viewmodels.MainViewModel
 
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,10 +39,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             PagingminiTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Home(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    ProductScreen(modifier = Modifier.padding(innerPadding),viewModel)
                 }
             }
         }

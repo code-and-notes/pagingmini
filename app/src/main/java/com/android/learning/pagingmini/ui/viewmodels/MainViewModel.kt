@@ -1,6 +1,7 @@
 package com.android.learning.pagingmini.ui.viewmodels
 
 import android.util.Log
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.input.key.Key.Companion.D
 import androidx.lifecycle.ViewModel
@@ -15,7 +16,9 @@ import com.android.learning.pagingmini.db.PagingDatabase
 import com.android.learning.pagingmini.db.dao.ProductDao
 import com.android.learning.pagingmini.db.entity.ProductDTO
 import com.android.learning.pagingmini.network.ProductService
+import com.android.learning.pagingmini.network.paging.ProductPagingSource
 import com.android.learning.pagingmini.network.paging.ProductRemoteMediator
+import com.android.learning.pagingmini.ui.FetchType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -33,6 +36,17 @@ class MainViewModel @Inject constructor(
 ): ViewModel() {
 
 
+    var selectTypeInternal : MutableStateFlow<FetchType> = MutableStateFlow(FetchType.PAGING_SOURCE)
+    val selectType : StateFlow<FetchType> = selectTypeInternal
+
+    fun toggleSelectType(){
+        if (selectTypeInternal.value == FetchType.PAGING_SOURCE){
+            selectTypeInternal.value = FetchType.REMOTE_MEDIATOR
+            return
+        }
+        selectTypeInternal.value = FetchType.PAGING_SOURCE
+        return
+    }
     @OptIn(ExperimentalPagingApi::class)
     fun getProductsByRemoteMediator(): Flow<PagingData<ProductDTO>> {
         return Pager(
@@ -45,6 +59,14 @@ class MainViewModel @Inject constructor(
         )
             .flow.cachedIn(viewModelScope)
     }
+    fun getProductsByPagingSource(): Flow<PagingData<ProductDTO>> {
+        return Pager(
+            config = PagingConfig(10,1,false),
+            pagingSourceFactory = { ProductPagingSource(productService) }
+        )
+            .flow.cachedIn(viewModelScope)
+    }
+
     private var _products : MutableStateFlow<List<ProductDTO>> = MutableStateFlow(listOf())
 
     val products : StateFlow<List<ProductDTO>> = _products

@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -22,17 +23,30 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import coil.compose.AsyncImage
 import com.android.learning.pagingmini.R
 import com.android.learning.pagingmini.db.entity.ProductDTO
+import com.android.learning.pagingmini.ui.FetchType
 import com.android.learning.pagingmini.ui.viewmodels.MainViewModel
 import kotlin.collections.emptyList
 
 @Composable
 fun ProductsScreen(modifier: Modifier, viewModel: MainViewModel){
 
-    val products = viewModel.getProductsByRemoteMediator().collectAsLazyPagingItems()
+    val selectType by viewModel.selectType.collectAsState()
+
+    val products =
+        if(selectType == FetchType.REMOTE_MEDIATOR){
+        viewModel.getProductsByRemoteMediator().collectAsLazyPagingItems()}
+    else{
+        viewModel.getProductsByPagingSource().collectAsLazyPagingItems()
+        }
 
     Column(modifier = modifier.padding(10.dp) ) {
         Button(onClick = {viewModel.getAndSaveProducts()}) {
             Text("Save and Get Products")
+        }
+        Button(onClick = {
+            viewModel.toggleSelectType()
+        }) {
+            Text("Click to Change Select type ${selectType.value}")
         }
         LazyColumn(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items(products.itemCount){index->

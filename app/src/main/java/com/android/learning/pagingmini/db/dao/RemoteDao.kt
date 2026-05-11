@@ -13,7 +13,7 @@ interface RemoteDao {
     suspend fun insertAll(remoteKeys: List<RemoteDTO>)
 
     @Query("SELECT * FROM remotedto WHERE id=:id")
-    fun getRemoteKeyById(id:Int): RemoteDTO
+    suspend fun getRemoteKeyById(id:Int): RemoteDTO
 
     @Query("DELETE FROM remotedto")
     suspend fun deleteAll()

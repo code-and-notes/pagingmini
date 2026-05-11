@@ -16,11 +16,11 @@ class ProductPagingSource @Inject constructor(
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, ProductDTO> {
         val offset = params.key ?: 0
-        val products = productService.getProducts(skip = offset+params.loadSize).products
+        val products = productService.getProducts(skip = offset).products
         return LoadResult.Page(
             data = products ,
             prevKey = if(offset == 0) null else offset-params.loadSize,
-            nextKey = if(products.size < params.loadSize) null else offset + params.loadSize
+            nextKey = if(products.size < params.loadSize) 0 else offset + params.loadSize
         )
     }
 

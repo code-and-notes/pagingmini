@@ -29,10 +29,12 @@ class ProductRemoteMediator
         loadType: LoadType,
         state: PagingState<Int, ProductDTO>
     ): MediatorResult {
-        try {
+        try{
+            Log.w("ProductRemoteMediator","$loadType")
             val offset =
                 when(loadType){
                     LoadType.REFRESH->{
+                        Log.w("ProductRemoteMediator","$loadType")
                         val key = getRemoteKeyClosestPosition(state)
                         key?.nextKey?.minus(pageSize) ?: 0
                     }
@@ -48,6 +50,7 @@ class ProductRemoteMediator
                     }
                 }
             val products = productService.getProducts(skip =  offset).products
+            Log.w("ProductRemoteMediator","Products size ${products.size}")
             val endOfPagination = products.isEmpty()
             val remoteKeys = products.map {
                 RemoteDTO(
@@ -66,28 +69,27 @@ class ProductRemoteMediator
             }
             return MediatorResult.Success(endOfPagination)
         }
-        catch (e: Exception){
+        catch(e: Exception){
             Log.w("ProductRemoteMediator","${e.message}")
             return MediatorResult.Error(e)
         }
     }
 
-    private fun getRemoteKeyClosestPosition(state: PagingState<Int, ProductDTO>?): RemoteDTO? {
-        val anchor = state?.anchorPosition ?: return null
+    private suspend fun getRemoteKeyClosestPosition(state: PagingState<Int, ProductDTO>): RemoteDTO? {
+        val anchor = state.anchorPosition ?: return null
         val item = state.closestItemToPosition(anchor) ?: return null
         return database.providesRemoteDAO().getRemoteKeyById(item.id)
     }
 
-    private fun getRemoteKeyForFirst(state: PagingState<Int, ProductDTO>?): RemoteDTO? {
-        val anchor = state?.anchorPosition ?: return null
+    private suspend fun getRemoteKeyForFirst(state: PagingState<Int, ProductDTO>): RemoteDTO? {
         val item = state.firstItemOrNull() ?: return null
         return database.providesRemoteDAO().getRemoteKeyById(item.id)
     }
 
 
-    private fun getRemoteKeyForLast(state: PagingState<Int, ProductDTO>?): RemoteDTO? {
-        val anchor = state?.anchorPosition ?: return null
+    private suspend fun getRemoteKeyForLast(state: PagingState<Int, ProductDTO>): RemoteDTO? {
         val item = state.lastItemOrNull() ?: return null
+        Log.w("ProductRemoteMediator","item ${item.id}")
         return database.providesRemoteDAO().getRemoteKeyById(item.id)
     }
 

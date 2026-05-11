@@ -12,7 +12,7 @@ interface ProductDao {
     @Insert
     suspend fun insertAll(products:List<ProductDTO>)
 
-    @Query("SELECT * FROM ProductDTO ORDER BY id ASC")
+    @Query("SELECT * FROM productdto ORDER BY id ASC")
     fun getAll(): PagingSource<Int, ProductDTO>
 
     @Query("DELETE FROM ProductDTO")

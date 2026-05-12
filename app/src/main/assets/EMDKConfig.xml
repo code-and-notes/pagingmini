@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><!--This is an auto generated document. Changes to this document may cause incorrect behavior.--><wap-provisioningdoc>
+  <characteristic type="ProfileInfo">
+    <parm name="created_wizard_version" value="15.0.0"/>
+  </characteristic>
+  <characteristic type="Profile">
+    <parm name="ProfileName" value="wifi_config"/>
+    <parm name="ModifiedDate" value="2026-05-11 10:51:48"/>
+    <parm name="TargetSystemVersion" value="13.1"/>
+      
+    <characteristic type="Wi-Fi" version="13.1">
+      <parm name="emdk_name" value=""/>
+      <parm name="UseRegulatory" value="0"/>
+      <parm name="UseDiagnosticOptions" value="0"/>
+      <parm name="UseAdvancedOptions" value="1"/>
+      <characteristic type="AdvancedOptions">
+        <parm name="HFSR_Config" value="1"/>
+        <parm name="CCKM_Config" value="1"/>
+        <parm name="802.11K_Config" value="3"/>
+      </characteristic>
+      <parm name="UseHotspotOptions" value="0"/>
+    </characteristic>
+  </characteristic>
+</wap-provisioningdoc>

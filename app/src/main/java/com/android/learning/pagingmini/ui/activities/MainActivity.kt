@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import coil.compose.AsyncImage
-import com.android.learning.pagingmini.ProductDTO
+import com.android.learning.pagingmini.data.ProductDTO
 import com.android.learning.pagingmini.R
 import com.android.learning.pagingmini.ui.MainViewModel
 
@@ -68,7 +68,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Home(modifier: Modifier = Modifier,vm: MainViewModel) {
     var expanded by remember { mutableStateOf(false) }
-    val products = vm.products.collectAsLazyPagingItems()
+    val products = vm.productsFromPaging.collectAsLazyPagingItems()
+    val productsFromRemoteMediator =vm.productsFromRemoteMediator.collectAsLazyPagingItems()
     Column(
         modifier = modifier
             .padding(20.dp)
